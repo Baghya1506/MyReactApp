@@ -3,6 +3,8 @@ import './HomePage.css';
 
 function HomePage({ searchQuery, handleAddToCart }) {
   const [selectedCategory, setSelectedCategory] = useState('');
+  const [message, setMessage] = useState(''); 
+
 
   const categories = [
     { name: 'Fruits', image: 'https://media.istockphoto.com/id/995518546/photo/assortment-of-colorful-ripe-tropical-fruits-top-view.jpg?s=612x612&w=0&k=20&c=bz2zksjSPikOYm9I-mG-f8SAQWVpFsR4M_u4K9soLQ0=' },
@@ -102,6 +104,22 @@ function HomePage({ searchQuery, handleAddToCart }) {
         )}
       </section>
 
+{message && (
+  <div
+    style={{
+      backgroundColor: '#4CAF50',
+      color: 'white',
+      padding: '10px',
+      textAlign: 'center',
+      borderRadius: '5px',
+      margin: '15px 0',
+      fontWeight: 'bold'
+    }}
+  >
+    {message}
+  </div>
+)}
+
       <section className="products">
         <h2>Products</h2>
         <div className="product-container">
@@ -112,11 +130,16 @@ function HomePage({ searchQuery, handleAddToCart }) {
                 <h4>{product.name}</h4>
                 <p>{product.price}</p>
                 <button
-                  className="add-to-cart-button"
-                  onClick={() => handleAddToCart(product)}
-                >
-                  Add to Cart
-                </button>
+  className="add-to-cart-button"
+  onClick={() => {
+    handleAddToCart(product);
+    setMessage(`${product.name} added to cart!`); 
+    setTimeout(() => setMessage(''), 2000); 
+  }}
+>
+  Add to Cart
+</button>
+
               </div>
             ))
           ) : (
